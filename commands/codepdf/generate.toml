@@ -1,0 +1,12 @@
+description = "Create or edit a PDF template, JSON Schema, and runnable source code across 23 PDF libraries via CodePDF's 3-tool MCP."
+prompt = """
+Use the `codepdf` MCP server (`create_template`, `edit_template`, `share_template`) for this request:
+
+{{args}}
+
+1. For new templates: inspect the current project codebase first (TS vs. JS, ESM vs. CommonJS, manifests, existing PDF helpers/libraries, domain models/types, and test directory), classify static vs. dynamic `{{var}}` values, and call `create_template` in ONE call with `techStack` + `projectContext`. Structure template code into ONE file kept in the same folder as `.pdftemplate` (`codeStructure: "file"`, default) or ONE dedicated per-template folder (`codeStructure: "folder"`). Keep any PDF tests in the separate folder `projectLayout.testsFolder` (never inside the template folder). Save both `.pdftemplate` (`pdftemplateFile.contentBase64` -> `pdftemplateFile.suggestedPath`) and generated code (`codeFile.suggestedPath`) in remote HTTP mode (stdio saves both automatically).
+2. For edits: check for an existing `*.pdftemplate` first (Path A) and call `edit_template` with `projectContext`. If no `.pdftemplate` exists yet but existing PDF code exists (Path B), read the code, extract its structure + merge edits, and call `edit_template` with `sourceMode: "from_existing_code"`, `sourceCodePath`, and `projectContext` (keeping `.pdftemplate` and code co-located and PDF tests in `projectLayout.testsFolder`).
+3. Do NOT upload automatically. Present `installCommand`, dynamic fields / JSON Schema, and saved paths, then ask:
+   - "Do you want to see a preview of the generated PDF?" (ONLY if yes, call `share_template` with `mode: "preview"`)
+   - "Would you like to share this template with others?" (ONLY if yes, call `share_template` with `mode: "share"`)
+"""

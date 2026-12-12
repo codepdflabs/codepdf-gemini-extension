@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/cli/schemas/gemini-extension.json",
+  "name": "codepdf",
+  "version": "2.0.0",
+  "description": "Design multi-page Flexbox PDF templates, compile standalone runnable code across 23 PDF libraries in 8 runtimes, and create zero-knowledge AES-GCM encrypted live PDF previews via CodePDF MCP.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "codepdf": {
+      "description": "CodePDF Remote Streamable HTTP MCP Server (3 tools, 3 resources, 2 prompts, 23 PDF engines).",
+      "httpUrl": "https://codepdf.dev/api/mcp"
+    }
+  }
+}
